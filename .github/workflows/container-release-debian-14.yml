@@ -11,6 +11,7 @@ on:
     branches:
       - master
     paths:
+      - "*"
       - "Dockerfile.debian-14"
       - ".github/workflows/container-release-debian-14.yml"
 
