@@ -1,18 +1,21 @@
 ---
-name: Container Release (openSUSE 15)
+name: Container Release (openSUSE 16.1)
 
 on:
   push:
     branches:
       - master
     paths:
-      - "Dockerfile.opensuse-15"
+      - "Dockerfile.opensuse-16.1"
   pull_request:
     branches:
       - master
     paths:
-      - "Dockerfile.opensuse-15"
-      - ".github/workflows/container-release-opensuse-15.yml"
+      - "Dockerfile.opensuse-16.1"
+      - ".github/workflows/container-release-opensuse-16.1.yml"
+
+  schedule:
+    - cron: "0 0 28 * *"
 
   workflow_dispatch:
 
@@ -28,7 +31,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run tests
-        run: docker build . --file Dockerfile.opensuse-15
+        run: docker build . --file Dockerfile.opensuse-16.1
 
   build-release:
     name: Container Release
@@ -37,7 +40,11 @@ jobs:
     permissions:
       contents: read
       packages: write
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule')
 
     steps:
       - name: Checkout Code
@@ -62,5 +69,7 @@ jobs:
         with:
           platforms: linux/amd64,linux/arm64
           push: true
-          file: Dockerfile.opensuse-15
-          tags: ghcr.io/hspaans/molecule-containers:opensuse-15
+          file: Dockerfile.opensuse-16.1
+          tags: |
+            ghcr.io/hspaans/molecule-containers:opensuse-16.1
+            ghcr.io/hspaans/molecule-containers:opensuse-16
