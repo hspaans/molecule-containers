@@ -15,7 +15,7 @@ on:
       - ".github/workflows/container-release-opensuse-16.1.yml"
 
   schedule:
-    - cron: "0 0 28 * *"
+    - cron: "41 2 28 * *"
 
   workflow_dispatch:
 

@@ -1,9 +1,9 @@
-FROM docker.io/fedora:43
+FROM docker.io/amazonlinux:2027.0.20261217.0
 
-LABEL org.opencontainers.image.description="Fedora container for Molecule"
+LABEL org.opencontainers.image.description="Amazon Linux 2027 container for Molecule"
 LABEL org.opencontainers.image.source=https://github.com/hspaans/molecule-containers
 
-# Configure yum and install packages
+# Configure apt and install packages
 # hadolint ignore=DL3033
 RUN yum -y install systemd systemd-sysv python3 \
     # Clean up

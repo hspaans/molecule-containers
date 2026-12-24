@@ -1,18 +1,18 @@
 ---
-name: Container Release (Fedora 43)
+name: Container Release (Amazon Linux 2027)
 
 on:
   push:
     branches:
       - master
     paths:
-      - "Dockerfile.fedora-43"
+      - "Dockerfile.amazonlinux-2027"
   pull_request:
     branches:
       - master
     paths:
-      - "Dockerfile.fedora-43"
-      - ".github/workflows/container-release-fedora-43.yml"
+      - "Dockerfile.amazonlinux-2027"
+      - ".github/workflows/container-release-amazonlinux-2027.yml"
 
   workflow_dispatch:
 
@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run tests
-        run: docker build . --file Dockerfile.fedora-43
+        run: docker build . --file Dockerfile.amazonlinux-2027
 
   build-release:
     name: Container Release
@@ -62,5 +62,5 @@ jobs:
         with:
           platforms: linux/amd64,linux/arm64
           push: true
-          file: Dockerfile.fedora-43
-          tags: ghcr.io/hspaans/molecule-containers:fedora-43
+          file: Dockerfile.amazonlinux-2027
+          tags: ghcr.io/hspaans/molecule-containers:amazonlinux-2027
